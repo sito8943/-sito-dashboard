@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.10]
+
+### Changed
+
+- Accepts `@sito/ui` 0.12 and 0.13 (peer `>=0.3.2 <0.14.0`, was `<0.12.0`). The bundled `@sito/ui` styles (`dist/sitoUi.css`) now come from 0.13.0: `--sito-ui-radius-pill` defaults to 0.5rem, and `ContextMenuItem` `color` only accepts `"default" | "error"`. No dashboard code changes were needed (9d4dd0c).
+
 ## [0.4.9]
 
 ### Changed
