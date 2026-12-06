@@ -1,7 +1,7 @@
 @reference "../../../styles/variables.css";
 
 .chip-main {
-  @apply flex items-center justify-start rounded-3xl text-sm px-4 py-2;
+  @apply flex items-center justify-start rounded-lg text-sm px-4 py-2;
 }
 
 .chip-main.deletable {
