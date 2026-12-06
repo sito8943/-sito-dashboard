@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.9]
+
+### Changed
+
+- Softer corners, no more pill shapes. `Chip` (`.chip-main`) goes from `rounded-3xl` to `rounded-lg` (cc6069d), text actions (`.text-action`) from `rounded-4xl` to `rounded-lg` (3d2ff8b), and `Badge` from `rounded-full` to `rounded-md` because it grows wider than tall with several digits (55024c6). Circular icon actions (`.icon-action`, 32x32) stay `rounded-full`.
+
 ## [0.4.8]
 
 ### Fixed
