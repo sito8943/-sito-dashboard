@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.11]
+
+### Changed
+
+- Accepts `@sito/ui` 0.14 (peer `>=0.3.2 <0.15.0`, was `<0.14.0`). The bundled `@sito/ui` styles (`dist/sitoUi.css`) now come from 0.14.0: stacked dialogs, and `Tooltip` opens on focus only after keyboard navigation (its open state is the `data-keyboard-focus` attribute instead of `:has(:focus-visible)`). No dashboard code changes were needed (80f3625).
+
+### Fixed
+
+- Dev dependencies: `glob` and `minimatch` overridden to patched versions (f17cb82, 9b3e172).
+
 ## [0.4.10]
 
 ### Changed
