@@ -34,4 +34,12 @@ const useTranslation = (): TranslationContextType => {
   return context;
 };
 
-export { TranslationProvider, useTranslation };
+/**
+ * Like `useTranslation`, but returns `undefined` outside a provider instead of
+ * throwing, so a component can fall back to a default text.
+ * @returns Translation context value, or undefined without a provider.
+ */
+const useOptionalTranslation = (): TranslationContextType | undefined =>
+  useContext(TranslationContext);
+
+export { TranslationProvider, useOptionalTranslation, useTranslation };

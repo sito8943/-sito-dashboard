@@ -516,6 +516,26 @@ describe("AutocompleteInput", () => {
     expect(screen.getByText("No options available")).toBeInTheDocument();
   });
 
+  it("works without a TranslationProvider, with an English fallback", () => {
+    rtlRender(
+      <AutocompleteInput
+        id="autocomplete-no-provider"
+        label="Autocomplete no provider"
+        value={null}
+        onChange={vi.fn()}
+        options={options}
+      />,
+    );
+
+    const input = screen.getByLabelText("Autocomplete no provider");
+    fireEvent.focus(input);
+    fireEvent.change(input, { target: { value: "zzz" } });
+
+    expect(screen.getByText("No options available")).toHaveClass(
+      "autocomplete-empty",
+    );
+  });
+
   it("shows the create option instead of the empty message", () => {
     render(
       <AutocompleteInput
