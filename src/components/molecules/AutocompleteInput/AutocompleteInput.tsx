@@ -9,6 +9,7 @@ import { Option } from "@/components/atoms/SelectInput";
 import { TextInput } from "@/components/atoms/TextInput";
 // hooks
 import { useDropdownPlacement } from "@/hooks/useDropdownPlacement";
+import { useOptionalTranslation } from "@/providers/Translation";
 // lib
 import { classNames } from "@/lib";
 import {
@@ -92,6 +93,9 @@ export const AutocompleteInput = forwardRef(function (
     setInputValue(selectedLabel);
   }, [selectedId, selectedLabel]);
 
+  // Optional: rendering the input outside a TranslationProvider must keep
+  // working; the empty message then falls back to English.
+  const translation = useOptionalTranslation();
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [highlightedSuggestionIndex, setHighlightedSuggestionIndex] =
     useState(-1);
@@ -512,6 +516,19 @@ export const AutocompleteInput = forwardRef(function (
               }}
             >
               {createOption.renderLabel(trimmedInputValue)}
+            </li>
+          ) : null}
+          {suggestionCount === 0 ? (
+            <li
+              className="autocomplete-suggestion-item autocomplete-empty"
+              role="option"
+              aria-disabled="true"
+              aria-selected="false"
+              onMouseDown={(event) => event.preventDefault()}
+            >
+              {translation
+                ? translation.t("_accessibility:components.autocomplete.empty")
+                : "No options available"}
             </li>
           ) : null}
         </ul>

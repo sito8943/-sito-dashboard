@@ -33,6 +33,10 @@
   @apply p-2 cursor-pointer;
 }
 
+.autocomplete-empty {
+  @apply cursor-default opacity-60;
+}
+
 .autocomplete-create-option {
   @apply font-semibold text-bg-primary;
 }

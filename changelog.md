@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.12]
+
+### Fixed
+
+- `AutocompleteInput` shows a non-interactive "no options" item (`_accessibility:components.autocomplete.empty`) instead of an empty bar when there are no suggestions and no create option. Consumers should define that translation key (badea00). Without a `TranslationProvider` the input keeps working and the message falls back to "No options available" (1c7c179).
+
 ## [0.4.11]
 
 ### Changed

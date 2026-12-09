@@ -7,6 +7,7 @@ import {
   FiltersActions,
   FiltersProvider,
   TableOptionsProvider,
+  TranslationProvider,
   useFilters,
 } from "@/main";
 import { ReactNode } from "react";
@@ -40,9 +41,11 @@ function SeedFiltersButton(props: SeedFiltersButtonProps) {
 
 function renderWithProviders(children: ReactNode) {
   render(
-    <TableOptionsProvider>
-      <FiltersProvider>{children}</FiltersProvider>
-    </TableOptionsProvider>,
+    <TranslationProvider t={(key: string) => key} language="en">
+      <TableOptionsProvider>
+        <FiltersProvider>{children}</FiltersProvider>
+      </TableOptionsProvider>
+    </TranslationProvider>,
   );
 }
 
