@@ -1,7 +1,8 @@
 /* @vitest-environment jsdom */
 
-import { fireEvent, render, screen } from "@testing-library/react";
-import { Option, AutocompleteInput } from "@/main";
+import { fireEvent, render as rtlRender, screen } from "@testing-library/react";
+import type { ReactElement, ReactNode } from "react";
+import { Option, AutocompleteInput, TranslationProvider } from "@/main";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -10,6 +11,19 @@ const options: Option[] = [
   { id: 2, name: "Banana" },
   { id: 3, name: "Cherry" },
 ];
+
+const t = (key: string) =>
+  key === "_accessibility:components.autocomplete.empty"
+    ? "No options available"
+    : key;
+
+const Wrapper = ({ children }: { children: ReactNode }) => (
+  <TranslationProvider t={t} language="en">
+    {children}
+  </TranslationProvider>
+);
+
+const render = (ui: ReactElement) => rtlRender(ui, { wrapper: Wrapper });
 
 describe("AutocompleteInput", () => {
   it("selects a suggestion using arrow keys and Enter", () => {
@@ -472,5 +486,56 @@ describe("AutocompleteInput", () => {
     expect(
       screen.getByText("Pick some fruits").closest(".text-input-field"),
     ).toBeNull();
+  });
+
+  it("shows a non-interactive empty message when nothing matches", () => {
+    const onChange = vi.fn();
+
+    render(
+      <AutocompleteInput
+        id="autocomplete-empty"
+        label="Autocomplete empty"
+        value={null}
+        onChange={onChange}
+        options={options}
+      />,
+    );
+
+    const input = screen.getByLabelText("Autocomplete empty");
+    fireEvent.focus(input);
+    fireEvent.change(input, { target: { value: "zzz" } });
+
+    const empty = screen.getByText("No options available");
+    expect(empty).toHaveClass("autocomplete-empty");
+    expect(empty).toHaveAttribute("aria-disabled", "true");
+
+    fireEvent.click(empty);
+    fireEvent.keyDown(input, { key: "Enter" });
+
+    expect(onChange).not.toHaveBeenCalled();
+    expect(screen.getByText("No options available")).toBeInTheDocument();
+  });
+
+  it("shows the create option instead of the empty message", () => {
+    render(
+      <AutocompleteInput
+        id="autocomplete-empty-create"
+        label="Autocomplete empty create"
+        value={null}
+        onChange={() => undefined}
+        options={options}
+        createOption={{
+          onCreate: () => undefined,
+          renderLabel: (inputValue) => `Create "${inputValue}"`,
+        }}
+      />,
+    );
+
+    const input = screen.getByLabelText("Autocomplete empty create");
+    fireEvent.focus(input);
+    fireEvent.change(input, { target: { value: "zzz" } });
+
+    expect(screen.getByText('Create "zzz"')).toBeInTheDocument();
+    expect(screen.queryByText("No options available")).not.toBeInTheDocument();
   });
 });

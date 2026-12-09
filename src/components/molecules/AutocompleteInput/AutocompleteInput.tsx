@@ -9,6 +9,7 @@ import { Option } from "@/components/atoms/SelectInput";
 import { TextInput } from "@/components/atoms/TextInput";
 // hooks
 import { useDropdownPlacement } from "@/hooks/useDropdownPlacement";
+import { useTranslation } from "@/providers/Translation";
 // lib
 import { classNames } from "@/lib";
 import {
@@ -92,6 +93,7 @@ export const AutocompleteInput = forwardRef(function (
     setInputValue(selectedLabel);
   }, [selectedId, selectedLabel]);
 
+  const { t } = useTranslation();
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [highlightedSuggestionIndex, setHighlightedSuggestionIndex] =
     useState(-1);
@@ -512,6 +514,17 @@ export const AutocompleteInput = forwardRef(function (
               }}
             >
               {createOption.renderLabel(trimmedInputValue)}
+            </li>
+          ) : null}
+          {suggestionCount === 0 ? (
+            <li
+              className="autocomplete-suggestion-item autocomplete-empty"
+              role="option"
+              aria-disabled="true"
+              aria-selected="false"
+              onMouseDown={(event) => event.preventDefault()}
+            >
+              {t("_accessibility:components.autocomplete.empty")}
             </li>
           ) : null}
         </ul>

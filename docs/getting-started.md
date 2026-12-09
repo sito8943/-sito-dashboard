@@ -31,6 +31,7 @@ const translations: Record<string, string> = {
   "_accessibility:buttons.openActions": "Open actions",
   "_accessibility:buttons.previous": "Previous",
   "_accessibility:buttons.reset": "Reset",
+  "_accessibility:components.autocomplete.empty": "No options available",
   "_accessibility:components.table.empty": "No results",
   "_accessibility:components.table.filters.range.end": "To",
   "_accessibility:components.table.filters.range.start": "From",

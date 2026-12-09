@@ -18,6 +18,7 @@ If a component that calls `useTranslation()` is rendered without the provider, i
 
 | Key                                             | Where used            | Purpose                                               |
 | ----------------------------------------------- | --------------------- | ----------------------------------------------------- |
+| `_accessibility:components.autocomplete.empty`  | `AutocompleteInput`   | Non-interactive item when there are no options.       |
 | `_accessibility:components.table.empty`         | `TableEmpty`          | Empty-state message when table has no rows.           |
 | `_accessibility:components.table.selectAllRows` | `Columns`             | Aria label for header checkbox (select visible rows). |
 | `_accessibility:components.table.selectRow`     | `Rows`                | Aria label for each row checkbox.                     |
@@ -86,6 +87,7 @@ const translations: Record<string, string> = {
   "_accessibility:buttons.openActions": "Open actions",
   "_accessibility:buttons.previous": "Previous",
   "_accessibility:buttons.reset": "Reset",
+  "_accessibility:components.autocomplete.empty": "No options available",
   "_accessibility:components.table.empty": "No results",
   "_accessibility:components.table.filters.range.end": "To",
   "_accessibility:components.table.filters.range.start": "From",
