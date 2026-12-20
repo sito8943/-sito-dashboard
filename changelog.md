@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.13]
+
+### Changed
+
+- Accepts `@sito/ui` 0.17 (peer `>=0.3.2 <0.18.0`, was `<0.15.0`). The bundled `@sito/ui` styles (`dist/sitoUi.css`) now come from 0.17.0, so `--sito-ui-button-font-weight` and the other 0.15-0.17 tokens work for dashboard buttons. No dashboard code changes were needed (e30a347).
+
 ## [0.4.12]
 
 ### Fixed
